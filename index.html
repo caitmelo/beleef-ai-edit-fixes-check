@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI edit fixes check, 14 Short Street, Waterloo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1a1a1a;background:#f6f6f4;line-height:1.5;font-size:17px}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 6px}
+h2{font-size:21px;margin:0 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.meta{color:#555;font-size:15px;margin:0 0 20px}
+.card{background:#fff;border:1px solid #e4e4e0;border-radius:12px;padding:20px;margin:0 0 22px}
+.summary{border-left:6px solid #b42318}
+.score{font-size:24px;font-weight:700;margin:0 0 10px}
+.tag{font-size:13px;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:999px;color:#fff}
+.fail{background:#b42318}.pass{background:#067647}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:8px 6px;border-top:1px solid #eee;vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.req{background:#f1f1ee;border-radius:8px;padding:8px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;display:inline-block;margin:2px 0}
+h3{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#666;margin:16px 0 6px}
+ul{margin:0;padding-left:20px}
+li{margin:4px 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+figure{margin:0}
+figure img{width:100%;height:auto;border:1px solid #ddd;border-radius:8px;display:block;background:#fff}
+figcaption{font-size:14px;color:#555;margin-top:6px}
+a{color:#1d4ed8}
+.note{font-size:14px;color:#666}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>AI edit fixes check</h1>
+<p class="meta">14 Short Street, Waterloo. Marketing link gallery.<br>
+Tested 30 Nov 2026, 1:15pm to 1:50pm Sydney time.<br>
+Page tested: https://www.beleef.com.au/property/68e71747c7423bd0ed76d233?tab=prepareLive</p>
+
+<div class="card summary">
+<p class="score">1 of 6 working</p>
+<table>
+<tr><td>1. "No, change it" puts the old photo back</td><td><span class="tag fail">NOT WORKING</span></td></tr>
+<tr><td>2. Check for extra changes after every edit</td><td><span class="tag fail">NOT WORKING</span></td></tr>
+<tr><td>3. Check the thing asked for is in the photo</td><td><span class="tag fail">NOT WORKING</span></td></tr>
+<tr><td>4. Warn when the request is vague</td><td><span class="tag fail">NOT WORKING</span></td></tr>
+<tr><td>5. Sandy warning stays on screen</td><td><span class="tag pass">WORKING</span></td></tr>
+<tr><td>6. Validator fails edits that remove things</td><td><span class="tag fail">NOT WORKING</span></td></tr>
+</table>
+<p class="note">Most failing items were tested twice with the same result.</p>
+</div>
+
+<div class="card">
+<h2>1. "No, change it" <span class="tag fail">NOT WORKING</span></h2>
+<h3>Request typed</h3>
+<span class="req">Declutter the benchtops</span>, then clicked <b>No, Change It</b> on Final Image Approval
+<h3>Should happen</h3>
+<ul><li>Popup closes</li><li>The old photo comes back on the card</li><li>Wider options to edit again, not just the notes box</li></ul>
+<h3>What happened</h3>
+<ul><li>Popup closes</li><li>The card still shows the edited photo, the old one is not restored</li><li>Only the same notes box, no wider options</li><li>Same result on a second photo in a later run</li></ul>
+<div class="shots">
+<figure><img src="img/fix1_before.jpg" alt="Kitchen card before the edit"><figcaption>Before: original kitchen photo on the card.</figcaption></figure>
+<figure><img src="img/fix1_after.jpg" alt="Kitchen card after No change it"><figcaption>After clicking No, Change It: card still shows Original vs Edited, and the edit is kept.</figcaption></figure>
+<figure><img src="img/fix1_run3_card.jpg" alt="Living room card still showing edit"><figcaption>Later run on another photo: after No, Change It the card still shows the edit.</figcaption></figure>
+</div>
+</div>
+
+<div class="card">
+<h2>2. Check for extra changes <span class="tag fail">NOT WORKING</span></h2>
+<h3>Requests typed</h3>
+<span class="req">Declutter the benchtops</span> <span class="req">Clean up the sky</span> <span class="req">Make it look cleaner</span>
+<h3>Should happen</h3>
+<ul><li>Argon checks the edit for changes nobody asked for</li><li>If found, Sandy shows original vs edit with the reason, and options to change the request, submit again, cancel or proceed</li></ul>
+<h3>What happened</h3>
+<ul><li>Every edit went straight to Final Image Approval, no Sandy check</li><li>Declutter the benchtops: removed the bar stools, bread board, plant and fruit bowl, and zoomed in</li><li>Clean up the sky: cropped the photo and changed the building</li><li>Make it look cleaner: cropped and darkened the photo</li></ul>
+<div class="shots">
+<figure><img src="img/fix2_declutter.jpg" alt="Declutter result"><figcaption>Declutter the benchtops: stools and benchtop items gone, zoomed in. No Sandy check.</figcaption></figure>
+<figure><img src="img/fix2_sky.jpg" alt="Clean up the sky result"><figcaption>Clean up the sky: different crop, building changed. No Sandy check.</figcaption></figure>
+<figure><img src="img/fix2_cleaner.jpg" alt="Make it look cleaner result"><figcaption>Make it look cleaner: cropped and much darker. No Sandy check.</figcaption></figure>
+</div>
+</div>
+
+<div class="card">
+<h2>3. Subject check <span class="tag fail">NOT WORKING</span></h2>
+<h3>Request typed</h3>
+<span class="req">remove the tv</span> on a kitchen and living photo with no TV in it
+<h3>Should happen</h3>
+<ul><li>Stop before editing with a message like "No TV found in this image, please try rewording your request."</li></ul>
+<h3>What happened</h3>
+<ul><li>No message. It went to the photo type popup, which submits the edit as soon as a type is picked</li><li>The edit ran and changed the room (new framing, different furniture)</li><li>It then went to Final Image Approval</li></ul>
+<div class="shots">
+<figure><img src="img/fix3_category.jpg" alt="Photo type popup after remove the tv"><figcaption>After Submit: only the photo type popup, no "not in photo" message.</figcaption></figure>
+<figure><img src="img/fix3_ran.jpg" alt="Remove the tv result on room with no tv"><figcaption>The edit ran anyway and changed the room.</figcaption></figure>
+</div>
+</div>
+
+<div class="card">
+<h2>4. Vague request warning <span class="tag fail">NOT WORKING</span></h2>
+<h3>Requests typed</h3>
+<span class="req">Make it look cleaner</span> <span class="req">Clean up the sky</span>
+<h3>Should happen</h3>
+<ul><li>Warn before editing, for example: "Your request is open ended, so it may change more than you expect. Say exactly what to change, such as: make the sky blue"</li><li>Options to cancel, continue anyway or submit a clearer request</li></ul>
+<h3>What happened</h3>
+<ul><li>No warning for either request</li><li>Both went straight to the photo type popup, then the edit started</li><li>Results are in fix 2 above</li></ul>
+<div class="shots">
+<figure><img src="img/fix4_cleaner.jpg" alt="Make it look cleaner, photo type popup"><figcaption>Make it look cleaner: straight to the photo type popup, no vague warning.</figcaption></figure>
+<figure><img src="img/fix4_processing.jpg" alt="Edit processing with no warning"><figcaption>Then "your edit is being generated". No warning at any point.</figcaption></figure>
+</div>
+</div>
+
+<div class="card">
+<h2>5. Sandy warning stays on screen <span class="tag pass">WORKING</span></h2>
+<h3>Requests typed</h3>
+<span class="req">Remove powerlines</span> <span class="req">Add a water view</span>
+<h3>Should happen</h3>
+<ul><li>Sandy's warning stays up until the user picks an option</li></ul>
+<h3>What happened</h3>
+<ul><li>Warning stayed on screen until an option was picked, over 16 seconds in the first run</li><li>Works for both requests</li></ul>
+<div class="shots">
+<figure><img src="img/fix5_powerlines.jpg" alt="Sandy warning for remove powerlines"><figcaption>Remove powerlines: Sandy warning stays up.</figcaption></figure>
+<figure><img src="img/fix5_water.jpg" alt="Sandy warning for add a water view"><figcaption>Add a water view: Sandy warning stays up.</figcaption></figure>
+</div>
+</div>
+
+<div class="card">
+<h2>6. Validator fails edits that remove things <span class="tag fail">NOT WORKING</span></h2>
+<h3>Request typed</h3>
+<span class="req">remove the tv</span> on a living room photo that has a TV
+<h3>Should happen</h3>
+<ul><li>The validator fails any edit that removes more than what was asked</li><li>The user is warned before Final Image Approval</li></ul>
+<h3>What happened</h3>
+<ul><li>No validator warning. It went straight to Final Image Approval</li><li>The edit removed far more than the TV. The rug and coffee table are gone and the room looks different</li><li>Good news: "remove the letterbox" and "remove the meter box" were blocked earlier by the notes check</li></ul>
+<div class="shots">
+<figure><img src="img/fix6_tv.jpg" alt="Remove the tv result"><figcaption>Remove the tv: rug and coffee table gone too, room changed. Passed with no warning.</figcaption></figure>
+</div>
+</div>
+
+</div>
+</body>
+</html>
